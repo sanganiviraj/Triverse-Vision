@@ -4,13 +4,15 @@ import {
   Services, 
   SystematizedGrowth,
   Packages,
-  Contact 
+  Contact,
+  ClientLogos
 } from '@/components/sections';
 
 export default function Home() {
   return (
     <main>
       <Hero />
+      <ClientLogos />
       <Work />
       <Services />
       <SystematizedGrowth />

@@ -111,7 +111,7 @@ export default function Hero() {
   const handleCloseModal = useCallback(() => {
     setActiveReel(null);
     if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
+      videoRef.current.play().catch(() => { });
     }
   }, []);
 
@@ -122,7 +122,7 @@ export default function Hero() {
       videoRef.current.pause();
     } else {
       videoRef.current.defaultMuted = true;
-      videoRef.current.play().catch(() => {});
+      videoRef.current.play().catch(() => { });
     }
   }, [currentReelIdx, activeReel]);
 
@@ -233,24 +233,6 @@ export default function Hero() {
         <p className="hero-editorial-sub">
           Cinematic reels, brand films, and viral short-form content built for ambitious founders who want to lead their industry online.
         </p>
-
-        {/* Action Button */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-          <a
-            href="#work"
-            className="hero-editorial-btn"
-            onClick={(e) => {
-              e.preventDefault();
-              const workElem = document.getElementById('work');
-              if (workElem) workElem.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            <span>Explore Our Work</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </a>
-        </div>
       </div>
 
       {/* ── INSPIRE CENTERPIECE PHONE SHOWCASE ──────────────── */}

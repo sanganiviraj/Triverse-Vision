@@ -1,236 +1,145 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/constants';
 import { Icons } from '@/components/common/Icons';
 
+const FOOTER_COLUMNS = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Personal Branding', href: '/#services' },
+      { label: 'Reel & Video Production', href: '/#services' },
+      { label: 'High-Attention Editing', href: '/#services' },
+      { label: 'Social Media Management', href: '/#services' },
+      { label: 'Motion Graphics', href: '/#services' },
+    ],
+  },
+  {
+    title: 'Agency',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Our Work', href: '/#work' },
+      { label: 'Process', href: '/#process' },
+      { label: 'Packages', href: '/#packages' },
+    ],
+  },
+];
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const [email, setEmail] = useState('');
+
+  const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!email) return;
+    const subject = encodeURIComponent('Strategy call request');
+    const body = encodeURIComponent(`Hi Triverse Vision, please reach out to me at ${email}.`);
+    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+  };
+
+  const socials = [
+    { href: SITE_CONFIG.socials.instagram, label: 'Instagram', Icon: Icons.Instagram },
+    { href: SITE_CONFIG.socials.linkedin, label: 'LinkedIn', Icon: Icons.Linkedin },
+    { href: SITE_CONFIG.socials.whatsapp, label: 'WhatsApp', Icon: Icons.WhatsApp },
+    { href: SITE_CONFIG.socials.facebook, label: 'Facebook', Icon: Icons.Facebook },
+  ];
 
   return (
-    <footer className="footer-creative">
-      <div className="container">
-        {/* ── Main 4-Column Grid ────────────────────────── */}
-        <div className="footer-grid">
-          {/* ── Column 1: Brand & Strategic Pillars ───── */}
-          <div className="footer-col footer-col-brand">
-            <Link href="/" className="footer-brand-header">
-              <Image 
-                src="/assets/triverse_vision_logo.png" 
-                alt="Triverse Vision Logo" 
-                width={220} 
-                height={50} 
-                className="footer-brand-logo-img"
-                priority={false}
-              />
-            </Link>
+    <footer className="tvf">
+      <div className="tvf-panel">
+        {/* Decorative flowing lines */}
+        <svg className="tvf-waves" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 9 }).map((_, i) => (
+            <path
+              key={i}
+              d={`M-20 ${40 + i * 14} C 380 ${120 + i * 10}, 640 ${300 + i * 16}, 1000 ${400 + i * 12} S 1360 ${430 + i * 14}, 1460 ${380 + i * 20}`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              opacity={0.18 + i * 0.07}
+            />
+          ))}
+        </svg>
 
-            <p className="footer-brand-bio">
-              India&apos;s premier personal branding and media production powerhouse. We engineer high-retention video storytelling, viral authority, and turnkey growth.
-            </p>
-
-            {/* Strategic Pillars Highlighted */}
-            <div className="footer-pillars-list">
-              <div className="footer-pillar-badge">
-                <span className="pillar-icon">✨</span>
-                <span className="pillar-text">Building Personal Brands That Matter</span>
-              </div>
-              <div className="footer-pillar-badge">
-                <span className="pillar-icon">🎬</span>
-                <span className="pillar-text">Content • Strategy • Growth</span>
-              </div>
-              <div className="footer-pillar-badge">
-                <span className="pillar-icon">👤</span>
-                <span className="pillar-text">Helping Founders & Creators Stand Out</span>
-              </div>
-            </div>
-
-            {/* Social Media Rounded Cards */}
-            <div className="footer-social-deck">
-              <a
-                href={SITE_CONFIG.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram @triverse.vision"
-                className="footer-social-card"
-              >
-                <Icons.Instagram className="social-svg-icon" />
-              </a>
-
-              <a
-                href={SITE_CONFIG.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn @triverse-vision"
-                className="footer-social-card"
-              >
-                <Icons.Linkedin className="social-svg-icon" />
-              </a>
-
-              <a
-                href={SITE_CONFIG.socials.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Us"
-                className="footer-social-card"
-              >
-                <Icons.WhatsApp className="social-svg-icon" />
-              </a>
-
-              {SITE_CONFIG.socials.facebook && (
-                <a
-                  href={SITE_CONFIG.socials.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook Page"
-                  className="footer-social-card"
-                >
-                  <Icons.Facebook className="social-svg-icon" />
-                </a>
-              )}
-            </div>
-          </div>
-
-          {/* ── Column 2: Media Solutions ─────────────── */}
-          <div className="footer-col">
-            <h3 className="footer-col-title">Media Solutions</h3>
-            <ul className="footer-nav-links">
-              <li>
-                <Link href="/#services" className="footer-link-item">
-                  <span className="link-emoji">👑</span>
-                  <span>Personal Branding</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="footer-link-item">
-                  <span className="link-emoji">📢</span>
-                  <span>Commercial Video Ads</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="footer-link-item">
-                  <span className="link-emoji">✂️</span>
-                  <span>High-Attention Editing</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="footer-link-item">
-                  <span className="link-emoji">👥</span>
-                  <span>Influencer Marketing</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* ── Column 3: Agency & Proof ──────────────── */}
-          <div className="footer-col">
-            <h3 className="footer-col-title">Agency & Proof</h3>
-            <ul className="footer-nav-links">
-              <li>
-                <Link href="/#work" className="footer-link-item">
-                  <span className="link-emoji">📈</span>
-                  <span>Client Transformations</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="footer-link-item">
-                  <span className="link-emoji">📉</span>
-                  <span>Commercial Ads & ROAS</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/portfolio" className="footer-link-item">
-                  <span className="link-emoji">🎬</span>
-                  <span>Influencer Results</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="footer-link-item">
-                  <span className="link-emoji">🛡️</span>
-                  <span>Why Triverse Vision</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/portfolio" className="footer-link-item">
-                  <span className="link-emoji">📰</span>
-                  <span>Growth Blog & Insights</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#contact" className="footer-link-item">
-                  <span className="link-emoji">📞</span>
-                  <span>Contact & Studios</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* ── Column 4: Studio Hubs & Direct Contact ── */}
-          <div className="footer-col footer-col-hub">
-            <h3 className="footer-col-title">Studio Production Hubs</h3>
-
-            {/* Surat Headquarters Location Card */}
-            <div className="footer-studio-card">
-              <div className="studio-card-head">
-                <Icons.MapPin className="studio-pin-icon" />
-                <a
-                  href="https://maps.google.com/?q=Karma+Business+Center,+Yamuna+Chowk,+Mota+Varachha,+Surat"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="studio-title-link"
-                >
-                  Surat Headquarters:
-                </a>
-              </div>
-              <p className="studio-address-text">
-                {SITE_CONFIG.address}
+        <div className="container tvf-inner">
+          <div className="tvf-top">
+            {/* Brand + newsletter */}
+            <div className="tvf-brand">
+              <Link href="/" className="tvf-logo" aria-label="Triverse Vision home">
+                <Image
+                  src="/assets/triverse_vision_logo.png"
+                  alt="Triverse Vision"
+                  width={220}
+                  height={100}
+                  sizes="140px"
+                />
+              </Link>
+              <p className="tvf-tagline">
+                Personal branding and video production for founders and creators. Content, strategy and growth, handled end to end.
               </p>
+
+              <h3 className="tvf-title tvf-title-sm">Let&apos;s build your authority.</h3>
+              <form className="tvf-form" onSubmit={handleSubscribe}>
+                <label htmlFor="tvf-email" className="tvf-sr">Your email address</label>
+                <input
+                  id="tvf-email"
+                  type="email"
+                  required
+                  placeholder="Your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                />
+                <button type="submit" aria-label="Request a call">
+                  <Icons.ArrowRight size={18} />
+                </button>
+              </form>
+              <p className="tvf-note">Drop your email and we&apos;ll get back to you about your project.</p>
             </div>
 
-            {/* Direct Contact Links */}
-            <div className="footer-direct-rows">
-              <a href={`mailto:${SITE_CONFIG.email}`} className="footer-direct-item">
-                <Icons.Mail className="direct-icon" />
-                <span>{SITE_CONFIG.email}</span>
-              </a>
+            {/* Link columns */}
+            <div className="tvf-links">
+              {FOOTER_COLUMNS.map((col) => (
+                <nav key={col.title} aria-label={col.title} className="tvf-col">
+                  <h3 className="tvf-title">{col.title}</h3>
+                  <ul>
+                    {col.links.map((l) => (
+                      <li key={l.label}>
+                        <Link href={l.href}>{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
 
-              <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`} className="footer-direct-item">
-                <Icons.Phone className="direct-icon" />
-                <span>{SITE_CONFIG.phone}</span>
-              </a>
+              <div className="tvf-col tvf-contact">
+                <h3 className="tvf-title">Get in touch</h3>
+                <a href={`mailto:${SITE_CONFIG.email}`} className="tvf-contact-line">{SITE_CONFIG.email}</a>
+                <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`} className="tvf-contact-line">{SITE_CONFIG.phone}</a>
+                <p className="tvf-address">{SITE_CONFIG.address}</p>
+
+                <Link href="/#contact" className="tvf-cta">
+                  <span>Contact us</span>
+                  <span className="tvf-cta-arrow"><Icons.ArrowRight size={16} /></span>
+                </Link>
+              </div>
             </div>
-
-            {/* Big WhatsApp CTA Pill */}
-            <a
-              href={`https://wa.me/918238787327?text=${encodeURIComponent("Hi Triverse Vision, I'd like to discuss personal branding and content production.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-whatsapp-button"
-            >
-              <Icons.WhatsApp className="wa-btn-icon" />
-              <span>Chat On WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        {/* ── Bottom Bar: Copyright & Legal ─────────────── */}
-        <div className="footer-bottom-bar">
-          <div className="footer-copy-left">
-            <p>&copy; {currentYear} Triverse Vision. All rights reserved.</p>
           </div>
 
-          <div className="footer-copy-center">
-            <p>Crafted in Surat, India • Built for High-Impact Founders Worldwide</p>
-          </div>
-
-          <div className="footer-copy-right">
-            <Link href="/#services">Services</Link>
-            <span className="copy-sep">•</span>
-            <Link href="/portfolio">Portfolio</Link>
-            <span className="copy-sep">•</span>
-            <Link href="/#contact">Contact</Link>
+          {/* Bottom bar */}
+          <div className="tvf-bottom">
+            <p>&copy; {currentYear} Triverse Vision. Crafted in Surat, India.</p>
+            <div className="tvf-socials">
+              {socials.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Icon className="tvf-social-icon" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

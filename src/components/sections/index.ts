@@ -5,6 +5,7 @@ import Packages from './Packages';
 import Services from './Services';
 import Process from './Process';
 import Contact from './Contact';
+import ClientLogos from './ClientLogos';
 import MarqueeStrip from './MarqueeStrip';
 import SystematizedGrowth from './SystematizedGrowth';
 
@@ -17,7 +18,8 @@ export {
   Process, 
   Contact, 
   MarqueeStrip,
-  SystematizedGrowth
+  SystematizedGrowth,
+  ClientLogos
 };
 
 
