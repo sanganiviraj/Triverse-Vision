@@ -23,7 +23,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('#hero');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
 
   // Sync activeLink with pathname
   useEffect(() => {
@@ -39,20 +38,11 @@ export default function Navbar() {
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() || 0;
-
     // Set scrolled state (for the glassmorphism padding shrink effect)
     if (latest > 50) {
       setIsScrolled(true);
     } else {
       setIsScrolled(false);
-    }
-
-    // Set hidden state: hide if scrolling down and past 150px, show if scrolling up
-    if (latest > 150 && latest > previous && !isOpen) {
-      setIsHidden(true);
-    } else {
-      setIsHidden(false);
     }
   });
 
@@ -212,8 +202,6 @@ export default function Navbar() {
       )}
       <motion.nav
         className={`glass-navbar ${isScrolled ? 'scrolled' : ''} ${isOpen ? 'open' : ''}`}
-        animate={{ y: isHidden ? '-100%' : '0%' }}
-        transition={{ duration: 0.35, ease: 'easeInOut' }}
       >
         {glassMaps.dispUrl && (
           <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style={{ position: 'absolute', overflow: 'hidden' }}>
