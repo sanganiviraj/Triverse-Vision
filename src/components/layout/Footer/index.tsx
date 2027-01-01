@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/constants';
@@ -30,8 +30,12 @@ const FOOTER_COLUMNS = [
 ];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2027);
   const [email, setEmail] = useState('');
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -132,7 +136,7 @@ export default function Footer() {
 
           {/* Bottom bar */}
           <div className="tvf-bottom">
-            <p>&copy; {currentYear} Triverse Vision. Crafted in Surat, India.</p>
+            <p suppressHydrationWarning>&copy; {currentYear} Triverse Vision. Crafted in Surat, India.</p>
             <div className="tvf-socials">
               {socials.map(({ href, label, Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
